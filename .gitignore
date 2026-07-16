@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*.so
+.DS_Store
+.idea/
+.vscode/
+
+.venv/
+venv/
+wandb/
+outputs/
+output/
+checkpoints/
+*.log
+
+# Keep the released SFT/RL data.
+affect_r1/data/*.json
+affect_r1/data/*.jsonl
+affect_r1/data/*.pt
+!affect_r1/data/sft_5000.jsonl
+!affect_r1/data/rl_with_extracted_clues_fixed.jsonl
+*.ckpt
+*.pth
+*.bin
+*.safetensors
+*.npz
