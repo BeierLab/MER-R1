@@ -55,19 +55,19 @@ bash affect_r1/submit_sft_fixed.sh
 
 ## Reinforcement Learning
 
-The MER-R1 reinforcement-learning entry point is `affect_r1/submit_grpo_gdpo.sh`:
+The MER-R1 reinforcement-learning entry point is `affect_r1/submit_grpo.sh`:
 
 ```bash
 SFT_MODEL_PATH="$PWD/outputs/mer_r1_sft" \
 OUTPUT_DIR="$PWD/outputs/mer_r1_rl" \
-bash affect_r1/submit_grpo_gdpo.sh
+bash affect_r1/submit_grpo.sh
 ```
 
 The launcher selects the released RL JSONL and emotion-token cache by default. When using a rebased JSONL, pass an absolute `TRAIN_DATA` path. Set `DRY_RUN=1` to print the training command without launching it.
 
 The main method parameters added by the launcher map to the implementation as follows:
 
-- **Dual-objective disentanglement:** `--reward_funcs` and `--reward_weights` define the separate recall and precision objectives. The current compatibility flags `--use_gdpo` and `--gdpo_batch_norm` enable their per-objective advantage normalization and optional batch normalization. The objectives are implemented in `affect_r1/affect_reward.py`, and their advantages are combined in `src/open-r1-multimodal/src/open_r1/trainer/grpo_trainer.py`.
+- **Dual-objective disentanglement:** `--reward_funcs` and `--reward_weights` define the separate recall and precision objectives. `--use_dual_objective` and `--dual_objective_batch_norm` enable their per-objective advantage normalization and optional batch normalization. The objectives are implemented in `affect_r1/affect_reward.py`, and their advantages are combined in `src/open-r1-multimodal/src/open_r1/trainer/grpo_trainer.py`.
 - **Slow-fast confidence calibration:** `LOGIT_MICRO_RECALL_WEIGHT`, `LOGIT_MICRO_PRECISION_WEIGHT`, and `LOGIT_MICRO_SCORE_MODE` are passed to the corresponding `--logit_micro_*` arguments. Category-level confidence and slow-fast gaps are computed in `affect_r1/logit_reward/` and integrated into training in `src/open-r1-multimodal/src/open_r1/trainer/grpo_trainer.py`.
 
 Multi-node and cluster settings can be supplied through the environment variables documented in the launch script.

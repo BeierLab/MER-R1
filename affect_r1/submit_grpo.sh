@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# MER-R1: GRPO with per-reward GDPO advantages and micro confidence rewards.
+# MER-R1: GRPO with dual-objective disentanglement and slow-fast confidence calibration.
 # RUN_MODE=local executes torchrun directly; RUN_MODE=cluster submits through sco.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -13,7 +13,7 @@ TRAIN_DATA="${TRAIN_DATA:-${SCRIPT_DIR}/data/rl_with_extracted_clues_fixed.jsonl
 
 RUN_MODE="${RUN_MODE:-local}"
 DRY_RUN="${DRY_RUN:-0}"
-RUN_NAME="${RUN_NAME:-mer_r1_grpo_gdpo}"
+RUN_NAME="${RUN_NAME:-mer_r1_grpo}"
 OUTPUT_ROOT="${OUTPUT_ROOT:-${PROJECT_ROOT}/outputs}"
 OUTPUT_DIR="${OUTPUT_DIR:-${OUTPUT_ROOT}/${RUN_NAME}}"
 DATA_CONFIG="${DATA_CONFIG:-${SCRIPT_DIR}/data/rl_config.yaml}"
@@ -28,7 +28,7 @@ NODE_RANK="${NODE_RANK:-${RANK:-0}}"
 LOGIT_MICRO_RECALL_WEIGHT="${LOGIT_MICRO_RECALL_WEIGHT:-0.1}"
 LOGIT_MICRO_PRECISION_WEIGHT="${LOGIT_MICRO_PRECISION_WEIGHT:-0.1}"
 LOGIT_MICRO_SCORE_MODE="${LOGIT_MICRO_SCORE_MODE:-word}"
-GDPO_BATCH_NORM="${GDPO_BATCH_NORM:-false}"
+DUAL_OBJECTIVE_BATCH_NORM="${DUAL_OBJECTIVE_BATCH_NORM:-false}"
 
 REPORT_TO="${REPORT_TO:-none}"
 export WANDB_PROJECT="${WANDB_PROJECT:-MER-R1}"
@@ -78,8 +78,8 @@ TRAIN_ARGS=(
     --logit_micro_recall_weight "${LOGIT_MICRO_RECALL_WEIGHT}"
     --logit_micro_precision_weight "${LOGIT_MICRO_PRECISION_WEIGHT}"
     --logit_micro_score_mode "${LOGIT_MICRO_SCORE_MODE}"
-    --use_gdpo true
-    --gdpo_batch_norm "${GDPO_BATCH_NORM}"
+    --use_dual_objective true
+    --dual_objective_batch_norm "${DUAL_OBJECTIVE_BATCH_NORM}"
     --use_audio_in_video true
     --gradient_checkpointing true
     --log_completions true
@@ -151,7 +151,7 @@ submit_cluster() {
         --training-framework pytorch \
         --worker-spec "${WORKER_SPEC}" \
         --worker-nodes "${NUM_NODES}" \
-        --job-name "${JOB_NAME:-mer-r1-grpo-gdpo}" \
+        --job-name "${JOB_NAME:-mer-r1-grpo}" \
         --command "${remote_command}"
 }
 

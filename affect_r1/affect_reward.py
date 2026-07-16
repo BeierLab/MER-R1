@@ -1,4 +1,4 @@
-"""Reward functions used by the MER-R1 GDPO training recipe."""
+"""Reward functions used by the MER-R1 dual-objective training recipe."""
 
 import os
 import re

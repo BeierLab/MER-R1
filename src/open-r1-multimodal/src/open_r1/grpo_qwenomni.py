@@ -168,13 +168,13 @@ class GRPOScriptArguments(ScriptArguments):
         default="word",
         metadata={"help": "Micro confidence score mode: word or category."},
     )
-    use_gdpo: bool = field(
+    use_dual_objective: bool = field(
         default=True,
-        metadata={"help": "Use per-objective GDPO advantages."},
+        metadata={"help": "Use separately normalized recall and precision advantages."},
     )
-    gdpo_batch_norm: bool = field(
+    dual_objective_batch_norm: bool = field(
         default=False,
-        metadata={"help": "Normalize the combined GDPO advantage across the batch."},
+        metadata={"help": "Normalize the combined dual-objective advantage across the batch."},
     )
 @dataclass
 class GRPOModelConfig(ModelConfig):
@@ -492,7 +492,7 @@ def main(script_args, training_args, model_args):
     print("using vlm module:", vlm_module_cls.__name__)
 
     # Load the reward functions
-    # Dynamically load the three rewards selected by submit_grpo_gdpo.sh.
+    # Dynamically load the three rewards selected by submit_grpo.sh.
     reward_funcs = []
     reward_weights = []
     
@@ -524,8 +524,8 @@ def main(script_args, training_args, model_args):
     training_args.logit_micro_recall_weight = script_args.logit_micro_recall_weight
     training_args.logit_micro_precision_weight = script_args.logit_micro_precision_weight
     training_args.logit_micro_score_mode = script_args.logit_micro_score_mode
-    training_args.use_gdpo = script_args.use_gdpo
-    training_args.gdpo_batch_norm = script_args.gdpo_batch_norm
+    training_args.use_dual_objective = script_args.use_dual_objective
+    training_args.dual_objective_batch_norm = script_args.dual_objective_batch_norm
     
     print(f"[GRPO] reward_funcs: {script_args.reward_funcs}")
     print(f"[GRPO] Loaded reward_funcs: {reward_funcs}, weights: {reward_weights}")
@@ -534,7 +534,7 @@ def main(script_args, training_args, model_args):
         f"recall={script_args.logit_micro_recall_weight}, "
         f"precision={script_args.logit_micro_precision_weight}"
     )
-    print(f"[GRPO] GDPO enabled: {script_args.use_gdpo}")
+    print(f"[GRPO] Dual-objective disentanglement enabled: {script_args.use_dual_objective}")
     # import ipdb;ipdb.set_trace()
 
     # Load the dataset

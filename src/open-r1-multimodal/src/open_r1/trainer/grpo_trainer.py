@@ -552,8 +552,8 @@ class VLMGRPOTrainer(Trainer):
         self.logit_micro_recall_weight = float(getattr(args, "logit_micro_recall_weight", 0.1))
         self.logit_micro_precision_weight = float(getattr(args, "logit_micro_precision_weight", 0.1))
         self.logit_micro_score_mode = getattr(args, "logit_micro_score_mode", "word")
-        self.use_gdpo = bool(getattr(args, "use_gdpo", True))
-        self.gdpo_batch_norm = bool(getattr(args, "gdpo_batch_norm", False))
+        self.use_dual_objective = bool(getattr(args, "use_dual_objective", True))
+        self.dual_objective_batch_norm = bool(getattr(args, "dual_objective_batch_norm", False))
 
     def _enable_gradient_checkpointing(self, model: PreTrainedModel, args: GRPOConfig) -> PreTrainedModel:
         """Enables gradient checkpointing for the model."""
@@ -903,15 +903,15 @@ class VLMGRPOTrainer(Trainer):
         objective_weights.extend([self.logit_micro_recall_weight, self.logit_micro_precision_weight])
         objective_names.extend(["micro_recall", "micro_precision"])
 
-        if not self.use_gdpo:
-            raise ValueError("MER-R1 requires --use_gdpo true")
+        if not self.use_dual_objective:
+            raise ValueError("MER-R1 requires --use_dual_objective true")
 
         advantages = torch.zeros_like(objective_values[0])
         for name, weight, values in zip(objective_names, objective_weights, objective_values):
             objective_advantage, _ = grouped_advantage(values)
             advantages = advantages + weight * objective_advantage
 
-        if self.gdpo_batch_norm:
+        if self.dual_objective_batch_norm:
             advantages = (advantages - advantages.mean()) / (advantages.std() + 1e-4)
 
         rewards = torch.zeros_like(objective_values[0])
