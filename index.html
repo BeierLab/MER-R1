@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MER-R1: Multimodal Emotion Reasoning via Slow-Fast Thinking Synergy</title>
+  <meta name="description" content="MER-R1 combines fast intuition with deliberate reasoning for multimodal emotion recognition. Explore the method, examples, benchmarks, paper, model and code.">
+  <meta property="og:title" content="MER-R1 · Slow-Fast Thinking Synergy">
+  <meta property="og:description" content="How can a model reason about emotion without losing what it noticed at first glance?">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="mer-r1.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="page.js"></script>
+</head>
+<body id="top">
+<header>
+  <nav class="wrap" aria-label="Sections">
+    <a class="brand" href="#top" aria-label="MER-R1 home">
+      <svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true" stroke="currentColor" stroke-linecap="round" stroke-width="3.5">
+        <path d="M3 13v5M9.5 7v16M16 3v24M22.5 9v12M29 13v4"/>
+      </svg>MER-R1
+    </a>
+    <div class="menu">
+      <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#examples">Examples</a><a href="#results">Results</a><a href="#citation">BibTeX</a>
+    </div>
+  </nav>
+</header>
+<main>
+  <section class="hero wrap" aria-label="Publication">
+    <h1><span>MER-R1:</span> Multimodal Emotion Reasoning<br> via Slow-Fast Thinking Synergy</h1>
+    <div class="authors">
+      <div><span>Zhiyuan Han<sup>1,2,4</sup></span> <span>Beier Zhu<sup>1,†</sup></span> <span>Wenwen Tong<sup>2</sup></span> <span>Chengwei Qin<sup>3</sup></span> <span>Xinyi Wang<sup>1</sup></span></div>
+      <div><span>Jiayu Zhang<sup>1</sup></span> <span>Jiangnan Chen<sup>2</sup></span> <span>Hewei Guo<sup>2</sup></span> <span>Dongchuan Ran<sup>2</sup></span> <span>Lewei Lu<sup>2</sup></span> <span>Xun Yang<sup>1,†</sup></span></div>
+    </div>
+    <div class="affiliations">
+      <span><sup>1</sup>University of Science and Technology of China</span>
+      <span><sup>2</sup>SenseTime Research</span><br>
+      <span><sup>3</sup>The Hong Kong University of Science and Technology (Guangzhou)</span><br>
+      <span><sup>4</sup>Institute of Artificial Intelligence, Hefei Comprehensive National Science Center</span>
+      <span><sup>†</sup>Corresponding authors</span>
+    </div>
+    <div class="resources">
+      <a href="https://arxiv.org/abs/2606.27652">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15H5zM14 2v6h6M9 12h7M9 16h5"/></svg>Paper</a>
+      <a href="https://arxiv.org/pdf/2606.27652">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>PDF</a>
+      <a href="https://huggingface.co/AaronHan/MER-R1"><span aria-hidden="true">🤗</span>Hugging Face</a>
+      <a href="https://github.com/BeierLab/MER-R1">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="octo"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.4 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.8 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.4 5.8.5.4.8 1.1.8 2.2v3.5c0 .4.2.7.8.6A11.7 11.7 0 0 0 12 .6z"/></svg>Code</a>
+    </div>
+  </section>
+  <figure class="teaser wrap">
+    <div class="scene">
+      <img src="scene.png" width="1200" height="501" alt="A startled speaker widens her eyes and raises her hand to her chest.">
+      <svg viewBox="0 0 132 40" aria-hidden="true"><path d="M2 19v2m5-4v6m5-9v12m5-9v6m5-11v16m5-13v10m5-17v24m5-20v16m5-23v30m5-25v20m5-17v14m5-25v36m5-27v18m5-14v10m5-13v16m5-18v20m5-15v10m5-19v28m5-22v16m5-12v8m5-12v16m5-12v8m5-10v12m5-9v6m5-8v10m5-6v2"/></svg>
+      <q>What was that? That scared me!</q>
+    </div>
+    <div class="paths">
+      <svg class="waves" preserveAspectRatio="none" viewBox="0 0 1080 160" aria-hidden="true">
+        <defs><linearGradient id="spectrum"><stop stop-color="#6b99ef"/><stop offset=".49" stop-color="#12b99e"/><stop offset="1" stop-color="#f7a340"/></linearGradient></defs>
+        <g fill="none" stroke="url(#spectrum)"></g>
+      </svg>
+      <div class="path slow">
+        <img src="slow.png" width="1024" height="1024" alt="">
+        <h2>Slow thinking</h2>
+        <b>Fear</b>
+        <p>Misses the brief look of surprise.</p>
+      </div>
+      <div class="path synergy">
+        <img src="mer-r1.png" width="1024" height="1024" alt="">
+        <h2>MER-R1</h2>
+        <b>Surprise, fear</b>
+        <p>Keeps both supported emotions.</p>
+      </div>
+      <div class="path fast">
+        <img src="fast.png" width="1024" height="1024" alt="">
+        <h2>Fast thinking</h2>
+        <b>Surprise, fear, worry</b>
+        <p>Adds worry without evidence.</p>
+      </div>
+    </div>
+    <figcaption>MER-R1 learns to keep the <strong class="fast">broad recall of fast intuition</strong> and the <strong class="slow">precision of slow reasoning</strong>.</figcaption>
+  </figure>
+
+  <section id="abstract" class="section wrap">
+    <h2>Abstract</h2>
+    <div class="prose">
+      <p>Can explaining an emotion make it harder to recognize? In our experiments, a multimodal model often identifies more of the right emotions when it answers immediately. Reasoning through the same clip helps the model reject unsupported labels, but it can also discard a subtle emotion it spotted at first glance.</p>
+      <p>We train <strong>MER-R1</strong> to use both strengths. We reward recall and precision separately, then compare the model’s confidence in each emotion with and without a reasoning trace. This encourages it to retain correct intuitions and rule out unsupported ones. After training, the reasoned answer outperforms the direct answer on all five emotion recognition datasets in our F1 evaluation.</p>
+    </div>
+  </section>
+
+  <section id="method" class="section wrap">
+    <h2>Method overview</h2>
+    <p class="lead">We fine-tune Qwen2.5-Omni on 5,000 MER-Caption+ examples, then use reinforcement learning to connect direct predictions with the model’s final answer.</p>
+    <figure class="framework">
+      <a href="framework.png" target="_blank" aria-label="Open the full-resolution training diagram in a new tab">
+        <img loading="lazy" src="framework.png" width="2376" height="774" alt="The policy samples responses to video, audio and text. Separate recall and precision advantages combine with confidence calibration and a format reward.">
+      </a>
+      <figcaption><a href="https://arxiv.org/pdf/2606.27652#page=5">Figure 4</a> · Training MER-R1 with two complementary signals.</figcaption>
+    </figure>
+    <div class="steps">
+      <div><h3>Dual-objective disentanglement</h3><p>Recall rewards finding the annotated emotions. Precision rewards avoiding extra labels. We normalize each reward within the group of sampled answers before adding the two advantages, so differences in variance do not let one objective dominate.</p></div>
+      <div><h3>Slow-fast confidence calibration</h3><p>For each predicted emotion, we compare confidence in its category before and after reasoning. Training rewards higher confidence in correct categories and lower confidence in incorrect ones, relative to the direct answer.</p></div>
+    </div>
+  </section>
+
+  <section id="examples" class="section wrap">
+    <h2>Qualitative examples</h2>
+    <p class="lead">How does reasoning change the prediction? Highlighted words match the reference labels exactly.</p>
+    <div class="switches" role="group" aria-label="Select a paper example">
+      <button aria-pressed="true" aria-controls="keep">Retention</button>
+      <button aria-pressed="false" aria-controls="filter">Suppression</button>
+      <button aria-pressed="false" aria-controls="recover">Recovery</button>
+    </div>
+    <div class="examples" aria-live="polite">
+      <article id="keep">
+        <img src="retention.jpg" alt="Three frames of a smiling speaker in a car." width="1588" height="333" loading="lazy">
+        <blockquote>“Thank you all, thank you for not treating me as an outsider.”</blockquote>
+        <dl>
+          <dt>Reference</dt><dd>happy</dd>
+          <dt>Baseline · Fast</dt><dd><mark>happy</mark>, surprised, grateful</dd>
+          <dt>Baseline · Slow</dt><dd>excitement, gratitude, surprise</dd>
+          <dt>MER-R1 · Slow</dt><dd><mark>happy</mark>, grateful, appreciative, positive</dd>
+        </dl>
+        <p><a href="https://arxiv.org/pdf/2606.27652#page=19">Table 7</a> · The baseline drops “happy” after reasoning. MER-R1 keeps it alongside the speaker’s gratitude.</p>
+      </article>
+      <article id="filter" hidden>
+        <img src="suppression.jpg" alt="Three frames of a tearful speaker." width="1578" height="331" loading="lazy">
+        <blockquote>“You would feel better this way, wouldn’t you?”</blockquote>
+        <dl>
+          <dt>Reference</dt><dd>concerned, negative, sad</dd>
+          <dt>Baseline · Fast</dt><dd>angry, frustrated, anxious, <mark>sad</mark>, disappointed</dd>
+          <dt>MER-R1 · Slow</dt><dd><mark>concerned</mark>, worried, <mark>sad</mark>, anxious</dd>
+        </dl>
+        <p><a href="https://arxiv.org/pdf/2606.27652#page=19">Table 8</a> · MER-R1 drops “angry” and identifies concern, though it still predicts extra labels.</p>
+      </article>
+      <article id="recover" hidden>
+        <img src="recovery.jpg" alt="Three frames showing a speaker breaking into a smile." width="1600" height="335" loading="lazy">
+        <blockquote>“It’s hard to see it.”</blockquote>
+        <dl>
+          <dt>Reference</dt><dd>relaxed, shy, happy, teasing</dd>
+          <dt>Baseline · Fast</dt><dd>excited, anxious, frustrated, stressed, stressed out</dd>
+          <dt>MER-R1 · Slow</dt><dd><mark>happy</mark>, content, playful, <mark>teasing</mark>, amused</dd>
+        </dl>
+        <p><a href="https://arxiv.org/pdf/2606.27652#page=20">Table 10</a> · The baseline misses every reference label. MER-R1 picks up on the laughter and recovers “happy” and “teasing.”</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="results" class="section wrap">
+    <h2>Quantitative results</h2>
+    <div class="switches" role="group" aria-label="Select benchmark results">
+      <button aria-pressed="true" aria-controls="uni">MER-UniBench</button>
+      <button aria-pressed="false" aria-controls="mme">MME-Emotion</button>
+      <button aria-pressed="false" aria-controls="modes">Fast vs. slow</button>
+    </div>
+    <div class="bench" aria-live="polite">
+      <article id="uni">
+        <h3>MER-R1 scores <em>83.50</em> across nine datasets</h3>
+        <p>The mean improves by 5.63 points over the baseline under the official MER-UniBench protocol.</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="MER-UniBench results, scroll horizontally for additional columns">
+          <table>
+            <thead>
+              <tr><th rowspan="2">Model</th><th>Fine · F1</th><th colspan="4">Basic emotion · Hit rate</th><th colspan="4">Sentiment · Weighted F1</th><th rowspan="2">Mean</th></tr>
+              <tr><th>OV-MERD+</th><th>MER23</th><th>MER24</th><th>MELD</th><th>IEMOCAP</th><th>MOSI</th><th>MOSEI</th><th>SIMS</th><th>SIMSv2</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>AffectGPT</th><td>62.52</td><td>78.54</td><td>78.80</td><td>55.65</td><td>60.54</td><td>81.30</td><td>80.90</td><td>88.49</td><td>86.18</td><td>74.77</td></tr>
+              <tr><th>AffectGPT-R1</th><td>68.39</td><td>84.51</td><td>93.13</td><td>66.71</td><td>74.26</td><td>79.65</td><td>80.18</td><td>87.26</td><td>85.75</td><td>79.98</td></tr>
+              <tr><th>Baseline</th><td>66.86</td><td>78.16</td><td>82.70</td><td>61.45</td><td>67.28</td><td>83.48</td><td>86.31</td><td>87.78</td><td>86.84</td><td>77.87</td></tr>
+              <tr class="ours"><th>MER-R1</th><td>70.68</td><td>88.60</td><td>92.96</td><td>71.90</td><td>78.10</td><td>86.06</td><td>86.73</td><td>88.04</td><td>88.48</td><td>83.50</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Selected models from <a href="https://arxiv.org/pdf/2606.27652#page=7">Table 1</a>. The two AffectGPT rows use the originally reported scores.</p>
+      </article>
+      <article id="mme" hidden>
+        <h3>The mean chain-of-thought score reaches <em>51.5</em></h3>
+        <p>Across eight tasks, recognition rises from 27.9 to 38.4 and reasoning improves from 62.7 to 64.6.</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="MME-Emotion scores, scroll horizontally for additional columns">
+          <table>
+            <thead>
+              <tr><th rowspan="2">Model</th><th colspan="8">Chain-of-thought score by task</th><th colspan="3">Mean</th></tr>
+              <tr><th>ER-Lab</th><th>ER-Wild</th><th>FG-ER</th><th>FG-SA</th><th>ML-ER</th><th>Noise-ER</th><th>IR</th><th>SA</th><th>Rec.</th><th>Rea.</th><th>CoT</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>AffectGPT</th><td>35.0</td><td>32.8</td><td>32.6</td><td>44.2</td><td>31.3</td><td>50.7</td><td>30.0</td><td>47.9</td><td>19.7</td><td>57.4</td><td>38.6</td></tr>
+              <tr><th>Baseline</th><td>47.0</td><td>40.8</td><td>35.0</td><td>35.6</td><td>37.7</td><td>59.0</td><td>32.4</td><td>58.7</td><td>27.9</td><td>62.7</td><td>45.3</td></tr>
+              <tr><th>VideoAuto-R1</th><td>49.4</td><td>44.4</td><td>40.2</td><td>33.1</td><td>37.3</td><td>64.8</td><td>32.8</td><td>56.7</td><td>34.5</td><td>58.8</td><td>46.6</td></tr>
+              <tr class="ours"><th>MER-R1</th><td>57.3</td><td>49.6</td><td>38.7</td><td>37.2</td><td>42.2</td><td>72.1</td><td>33.9</td><td>62.9</td><td>38.4</td><td>64.6</td><td>51.5</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Selected models from <a href="https://arxiv.org/pdf/2606.27652#page=7">Table 2</a>. CoT averages recognition and reasoning. The study used Gemini 3.1 Flash Lite Preview as the evaluator.</p>
+      </article>
+      <article id="modes" hidden>
+        <h3>Reasoning improves MER-R1’s recognition F1 by <em>0.94</em> points</h3>
+        <p>With F1 for all five recognition datasets, the baseline loses 0.38 points after reasoning. MER-R1 improves on every dataset.</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Fast and slow F1 scores, scroll horizontally for additional columns">
+          <table>
+            <thead><tr><th>Model</th><th>Mode</th><th>OV-MERD+</th><th>MER23</th><th>MER24</th><th>MELD</th><th>IEMOCAP</th><th>R-Mean</th></tr></thead>
+            <tbody>
+              <tr><th>Baseline</th><td>Fast</td><td>66.87</td><td>61.92</td><td>64.37</td><td>46.18</td><td>53.13</td><td>58.49</td></tr>
+              <tr><th>Baseline</th><td>Slow</td><td>66.86</td><td>60.58</td><td>65.06</td><td>46.20</td><td>51.86</td><td>58.11</td></tr>
+              <tr><th>VideoAuto-R1</th><td>Fast</td><td>69.67</td><td>65.09</td><td>67.38</td><td>46.77</td><td>56.33</td><td>61.05</td></tr>
+              <tr><th>VideoAuto-R1</th><td>Slow</td><td>69.49</td><td>64.20</td><td>67.20</td><td>46.36</td><td>55.32</td><td>60.51</td></tr>
+              <tr><th>MER-R1</th><td>Fast</td><td>70.10</td><td>64.41</td><td>67.21</td><td>46.89</td><td>55.71</td><td>60.86</td></tr>
+              <tr class="ours"><th>MER-R1</th><td>Slow</td><td>70.68</td><td>65.43</td><td>68.46</td><td>48.70</td><td>55.73</td><td>61.80</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Recognition results from <a href="https://arxiv.org/pdf/2606.27652#page=8">Table 3</a>. R-Mean excludes sentiment analysis. The official benchmark uses hit rate for basic emotion recognition.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="citation" class="section wrap">
+    <div class="cite-head"><h2>BibTeX</h2>
+      <button id="copy" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span>Copy BibTeX</span></button>
+    </div>
+    <pre><code>@misc{han2026merr1,
+  title = {{MER-R1}: Multimodal Emotion Reasoning via Slow-Fast Thinking Synergy},
+  author = {Zhiyuan Han and Beier Zhu and Wenwen Tong and Chengwei Qin and
+            Xinyi Wang and Jiayu Zhang and Jiangnan Chen and Hewei Guo and
+            Dongchuan Ran and Lewei Lu and Xun Yang},
+  year = {2026},
+  eprint = {2606.27652},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {https://arxiv.org/abs/2606.27652}
+}</code></pre>
+  </section>
+</main>
+<footer class="wrap">
+  <span>MER-R1 &nbsp;·&nbsp; <a href="https://arxiv.org/abs/2606.27652">arXiv 2606.27652</a> &nbsp;·&nbsp; <a href="https://github.com/BeierLab">BeierLab</a></span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</body>
+</html>
