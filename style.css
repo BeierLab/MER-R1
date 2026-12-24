@@ -22,7 +22,7 @@ nav, .menu, .brand, footer, .cite-head, #copy, .resources, .resources a, .scene,
 nav, footer, .cite-head { justify-content: space-between; }
 nav { min-height: 62px; }
 .brand { gap: 10px; font-size: 20px; letter-spacing: -.028em; font-weight: 760; color: var(--ink); }
-.brand svg, h1 span, sup, em { color: var(--accent); }
+.brand svg, h1 span, em { color: var(--accent); }
 .brand:hover, .menu a:hover, .resources a:hover { text-decoration: none; }
 .menu { gap: 32px; }
 .menu a { color: #475568; font-size: 14px; font-weight: 540; }
@@ -32,10 +32,7 @@ nav { min-height: 62px; }
 h1 { font-size: clamp(32px,4.45vw,54px); font-weight: 690; line-height: 1.14; letter-spacing: -.029em; text-wrap: balance; }
 .authors { margin-top: 20px; font-size: 18px; line-height: 1.73; font-weight: 500; }
 .authors span { display: inline-block; margin: 0 6px; }
-sup { font-size: .65em; vertical-align: super; line-height: 0; font-weight: 600; margin-left: 2px; }
-.affiliations { margin-top: 9px; color: var(--muted); font-size: 14px; line-height: 1.7; }
-.affiliations span { margin-inline: 5px; }
-.affiliations sup { margin: 0 2px 0 0; }
+.venue { margin-top: 12px; color: var(--accent); font-size: 18px; font-weight: 680; }
 .resources { justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 21px; }
 .resources a { font-weight: 550; background: var(--ink); color: white; gap: 8px; padding: 0 19px; height: 43px; border-radius: 30px; font-size: 15px; transition: transform .15s, background .15s; }
 .resources a:first-child { background: var(--accent); }
@@ -115,7 +112,7 @@ footer { padding: 25px 0 32px; border-top: 1px solid var(--line); color: var(--m
 @media (min-width: 861px) and (max-height: 820px) {
   .hero { padding: 25px 0 20px; }
   .authors { margin-top: 15px; line-height: 1.6; }
-  .affiliations { margin-top: 8px; line-height: 1.55; }
+  .venue { margin-top: 8px; }
   .resources { margin-top: 16px; }
   .scene { padding: 10px; }
   .path img { width: 160px; }
@@ -143,11 +140,10 @@ footer { padding: 25px 0 32px; border-top: 1px solid var(--line); color: var(--m
   .menu a { font-size: 13px; padding-block: 12px; }
   .hero { padding: 33px 0 24px; }
   h1 { font-size: clamp(27px,7.6vw,38px); letter-spacing: -.023em; line-height: 1.14; }
-  h1 br, .affiliations br { display: none; }
+  h1 br { display: none; }
   .authors { font-size: 15px; margin-top: 18px; line-height: 1.6; text-wrap: balance; }
   .authors div { display: inline; }
-  .affiliations { font-size: 12px; line-height: 1.45; }
-  .affiliations span { display: block; margin: 3px auto; text-wrap: balance; }
+  .venue { font-size: 16px; }
   .resources { margin-top: 20px; gap: 6px; }
   .resources a { font-size: 13px; padding: 0 11px; height: 39px; gap: 5px; }
   .resources svg, .resources span { width: 15px; font-size: 14px; }
@@ -179,12 +175,14 @@ footer { padding: 25px 0 32px; border-top: 1px solid var(--line); color: var(--m
   pre { font-size: 12px; padding: 14px; }
   footer { font-size: 12px; }
 }
+@media (max-width: 510px) {
+  .resources a { width: 44%; justify-content: center; }
+}
 @media (max-width: 399px) {
   .resources a { padding: 0 8px; font-size: 12px; }
   .switches button { font-size: 12px; padding-inline: 6px; }
 }
 @media (max-width: 369px) {
-  .resources a { width: 44%; justify-content: center; }
   .menu a { font-size: 12px; }
   .switches button { padding-inline: 4px; font-size: 11px; }
 }
